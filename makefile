@@ -1,24 +1,27 @@
-#!/usr/bin/make
-# Makefile to build the XIDX program from source 
-# on POSIX systems. 
+# Makefile
+# Build system for compiling this project on POSIX systems.
 #
-# XIDX sources are modified from the original created by `Vercingetorix'.
-# (Modified) sources and this makefile are made available under the GPL v. 2
-# or later. See the ./licence file for a copy of the terms and conditions.
-# 
-# --Tellos Athenaios
+# The original source code was created by `Vercingetorix`. Later, Tellos
+# Athenaios made several improvements, and I have updated and maintained it
+# further. This project has mostly been a fun way to experiment with C++ for
+# the first time.
+#
+# -- London Hargrove
 
-SRC = src/main.cpp src/idx.cpp src/shared.cpp
-OUT = bin/xidx
+# Compiler detection
+gpp = $(shell which g++)
 mingw_i586 = $(shell which i586-mingw32msvc-g++)
 mingw_i686 = $(shell which i686-w64-mingw32-g++)
 mingw_amd64 = $(shell which x86_64-w64-mingw32-g++)
-gpp = $(shell which g++)
+
+# Build settings
+SRC = src/main.cpp src/idx.cpp src/shared.cpp
+OUT = bin/xidx
 CFLAGS = -Wall -Os -s
 STATICS= -static-libgcc -static-libstdc++
 
 build : bin $(SRC)
-ifneq "$(gpp)" ""
+ifneq ($(gpp),)
 	$(gpp) $(CFLAGS) $(SRC) -o $(OUT)
 else
 	@echo "Skipping compiler: G++ (Native)"
@@ -46,7 +49,7 @@ else
 endif
 
 bin :
-	mkdir bin
+	mkdir -p bin
 
 clean :
 	rm -rf bin

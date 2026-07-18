@@ -15,7 +15,7 @@ Rome: Total War
 Medieval II: Total War
 
 ## Build Instructions
-1. Use the make file that is only Linix
+1. Use the make file
 
 
 ## History / Credits
